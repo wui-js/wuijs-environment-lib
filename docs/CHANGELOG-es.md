@@ -7,7 +7,7 @@
 
 # Registro de Cambios
 
-## [v0.8.0] - 2026-12-04
+## [v0.8.0] - 2026-12-05
 
 Características:
 
