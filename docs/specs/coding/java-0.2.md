@@ -115,7 +115,7 @@ String concatenation has one space on each side of `+`: `"name: " + name`, never
 
 ## 9. Comments
 
-- Comments follow `specs-0.1.md` §8. The label is a single line over a group of members or a block (`// Initialization`,
+- Comments follow `specs-0.2.md` §8. The label is a single line over a group of members or a block (`// Initialization`,
   `// Native bridge functions`).
 - Annotations addressed to a tool (`@SuppressLint(...)`, `@Override`) are not comments and are allowed.
 - No commented-out code.

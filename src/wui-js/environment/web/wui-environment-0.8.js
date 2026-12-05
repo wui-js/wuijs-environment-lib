@@ -1,14 +1,14 @@
 /*
- * @file wui-environment-0.7.js
+ * @file wui-environment-0.8.js
  * @class WUIEnvironment
- * @version 0.7
+ * @version 0.8
  * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
  * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
  */
 
 class WUIEnvironment {
 
-	static version = "0.7";
+	static version = "0.8";
 	static #instance = null;
 	static #defaults = {
 		localStorage: true,
@@ -51,7 +51,7 @@ class WUIEnvironment {
 				case "onDownloadProgress":
 					callback = instance.#getDownloadCallback(key, "onProgress", instance.#onDownloadProgress);
 					if (typeof (callback) === "function") {
-						callback({ key: key, loaded: args.loaded, total: args.total });
+						callback({ key, loaded: args.loaded, total: args.total });
 					}
 					break;
 				case "onDownloadFile":
@@ -60,7 +60,7 @@ class WUIEnvironment {
 						instance.#downloads.delete(key);
 					}
 					if (typeof (callback) === "function") {
-						callback(Object.assign(args, { key: key }));
+						callback(Object.assign(args, { key }));
 					}
 					break;
 				case "onReceiveDeepLink":
@@ -203,7 +203,7 @@ class WUIEnvironment {
 
 	requestPermission(type, done) {
 		if (this.isLocal()) {
-			return this.#request({ func: "requestPermission", type: type }).then(done);
+			return this.#request({ func: "requestPermission", type }).then(done);
 		} else if (navigator.permissions) {
 			const queryName = type === "location" ? "geolocation" : type;
 			return navigator.permissions.query({ name: queryName }).then(status => {
@@ -358,13 +358,13 @@ class WUIEnvironment {
 
 	setStatusbarStyle(color, darkIcons, done) {
 		if (this.isLocal()) {
-			this.#request({ func: "setStatusbarStyle", color: color, darkIcons: darkIcons }).then(done);
+			this.#request({ func: "setStatusbarStyle", color, darkIcons }).then(done);
 		}
 	}
 
 	setNavigationbarStyle(color, darkIcons, done) {
 		if (this.isLocal()) {
-			this.#request({ func: "setNavigationbarStyle", color: color, darkIcons: darkIcons }).then(done);
+			this.#request({ func: "setNavigationbarStyle", color, darkIcons }).then(done);
 		}
 	}
 
@@ -385,7 +385,7 @@ class WUIEnvironment {
 			content = JSON.stringify(content);
 		}
 		if (this.isLocal()) {
-			return this.#request({ func: "saveFile", name: name, content: content }).then(done);
+			return this.#request({ func: "saveFile", name, content }).then(done);
 		} else if (this.#localStorage && window.localStorage) {
 			window.localStorage.setItem(name, content);
 			if (typeof (done) === "function") {
@@ -398,7 +398,7 @@ class WUIEnvironment {
 
 	readFile(name, done) {
 		if (this.isLocal()) {
-			return this.#request({ func: "readFile", name: name }).then(done);
+			return this.#request({ func: "readFile", name }).then(done);
 		} else if (this.#localStorage && window.localStorage) {
 			let content = window.localStorage.getItem(name) || "";
 			if (name.match(/\.json$/i)) {
@@ -418,7 +418,7 @@ class WUIEnvironment {
 
 	removeFile(name, done) {
 		if (this.isLocal()) {
-			return this.#request({ func: "removeFile", name: name }).then(done);
+			return this.#request({ func: "removeFile", name }).then(done);
 		} else if (window.localStorage) {
 			window.localStorage.removeItem(name);
 			if (typeof (done) === "function") {
@@ -437,7 +437,7 @@ class WUIEnvironment {
 
 	openUrl(url) {
 		if (this.isLocal()) {
-			this.#request({ func: "openUrl", url: url });
+			this.#request({ func: "openUrl", url });
 		} else if (this.#systemName.match(/(Android|iOS)/)) {
 			const link = document.createElement("a");
 			link.setAttribute("href", url);
@@ -479,7 +479,7 @@ class WUIEnvironment {
 			if (typeof (options) === "object" && options !== null && (typeof (options.onProgress) === "function" || typeof (options.onFile) === "function")) {
 				this.#downloads.set(key, { onProgress: options.onProgress, onFile: options.onFile });
 			}
-			this.#request({ func: "downloadFile", url: url, filename: filename, headers: headers, key: key }).then(done);
+			this.#request({ func: "downloadFile", url, filename, headers, key }).then(done);
 			return key;
 		}
 		return null;

@@ -7,6 +7,17 @@
 
 # Change Log
 
+## [v0.8.0] - 2026-12-04
+
+Features:
+
+1. **Web** - Updated the JavaScript library to version `0.8`.
+	- Applied the `js-0.2` §9 shorthand properties (`key`, `name`, `type`, `url`, `filename`, `headers`, `color` and `darkIcons` in the requests and in the download callbacks).
+2. **Android** - Updated the Java library to version `0.8`, with no code changes; it keeps the version parity with the other platforms.
+3. **iOS** - Updated the Swift library to version `0.8`, with no code changes; it keeps the version parity with the other platforms.
+4. **Templates** - Updated the templates to library version `0.8`.
+5. Updated the JavaScript coding specification to `js-0.2`.
+
 ## [v0.7.0] - 2026-11-07
 
 Features:

@@ -6,7 +6,7 @@ Platforms: [Android](wui-environment-android-en.md) | [iOS](wui-environment-ios-
 
 # WUIEnvironment (iOS)
 
-Version: `0.7`
+Version: `0.8`
 
 The iOS implementation uses WebKit (WKWebView) as its rendering engine and communicates via `WKScriptMessageHandler`.
 
@@ -112,7 +112,7 @@ Events are callbacks that the native side sends to JavaScript when an asynchrono
 Clone the repository from GitHub if it has not been cloned previously:
 
 ```bash
-git clone --branch v0.7.0 https://github.com/wui-js/wuijs-environment-lib.git
+git clone --branch v0.8.0 https://github.com/wui-js/wuijs-environment-lib.git
 ```
 
 > [!NOTE]
@@ -191,11 +191,11 @@ Copy the file `src/wui-js/environment/ios/WUIEnvironment.swift` into the Xcode p
 
 <a name="ios-config-wui-environment-js"></a>
 
-### 5. JavaScript Class Integration `wui-environment-0.7.js`
+### 5. JavaScript Class Integration `wui-environment-0.8.js`
 
 Copy the contents of the `src/wui-js/environment/web/` directory to the `assets/` directory of the Xcode project. The following structure is recommended:
 
-- `package/assets/libraries/wui-js/environment/web/wui-environment-0.7.js`
+- `package/assets/libraries/wui-js/environment/web/wui-environment-0.8.js`
 - `package/assets/libraries/wui-js/environment/demo/index.html`
 
 The above ensures that the initialization examples work correctly.

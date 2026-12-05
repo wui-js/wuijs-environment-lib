@@ -14,9 +14,9 @@
 |                       | |
 | --------------------- | ----------- |
 | **Nombre librería**   | `wuijs-environment-lib` |
-| **Versión librería**  | `0.7.0` ([Registro de Cambios](https://github.com/wui-js/wuijs-environment-lib/blob/main/docs/CHANGELOG-es.md)) |
+| **Versión librería**  | `0.8.0` ([Registro de Cambios](https://github.com/wui-js/wuijs-environment-lib/blob/main/docs/CHANGELOG-es.md)) |
 | **Paquete npm**       | `@wui-js/environment` ([npm](https://www.npmjs.com/package/@wui-js/environment)) |
-| **Versión documento** | `0.7.0.20261107.0` |
+| **Versión documento** | `0.8.0.20261126.0` |
 | **Licencia**          | `Licencia Apache 2.0` |
 | **Autor**             | `Sergio E. Belmar V. <wuijs.project@gmail.com>` |
 | **Repositorio**       | [https://github.com/wui-js/wuijs-environment-lib](https://github.com/wui-js/wuijs-environment-lib) |
@@ -75,9 +75,9 @@ WUI/JS Environment Lib es parte del proyecto WUI/JS, que consta actualmente de 8
 
 | Nombre Clase                                                                                                                       | Plataforma | Versión | Descripción |
 | ---------------------------------------------------------------------------------------------------------------------------------- | ---------- |:-------:| ----------- |
-| [WUIEnvironment](https://github.com/wui-js/wuijs-environment-lib/blob/main/docs/classes/environment/wui-environment-android-es.md) | Android    | `0.7`   | Clase Java del bridge para Android (WebView). |
-| [WUIEnvironment](https://github.com/wui-js/wuijs-environment-lib/blob/main/docs/classes/environment/wui-environment-ios-es.md)     | iOS        | `0.7`   | Clase Swift del bridge para iOS (WKWebView). |
-| [WUIEnvironment](https://github.com/wui-js/wuijs-environment-lib/blob/main/docs/classes/environment/wui-environment-web-es.md)     | Web        | `0.7`   | Clase JavaScript, contraparte web de las clases Android e iOS. |
+| [WUIEnvironment](https://github.com/wui-js/wuijs-environment-lib/blob/main/docs/classes/environment/wui-environment-android-es.md) | Android    | `0.8`   | Clase Java del bridge para Android (WebView). |
+| [WUIEnvironment](https://github.com/wui-js/wuijs-environment-lib/blob/main/docs/classes/environment/wui-environment-ios-es.md)     | iOS        | `0.8`   | Clase Swift del bridge para iOS (WKWebView). |
+| [WUIEnvironment](https://github.com/wui-js/wuijs-environment-lib/blob/main/docs/classes/environment/wui-environment-web-es.md)     | Web        | `0.8`   | Clase JavaScript, contraparte web de las clases Android e iOS. |
 
 <a name="dirmap"></a>
 
@@ -134,9 +134,9 @@ wuijs-environment-lib/
 
 | Tipo  | Versión | Archivo |
 | ----- | :------:| ------- |
-| Java  | 0.7     | [src/wui-js/environment/android/WUIEnvironment.java](https://github.com/wui-js/wuijs-environment-lib/blob/main/src/wui-js/environment/android/WUIEnvironment.java) |
-| Swift | 0.7     | [src/wui-js/environment/ios/WUIEnvironment.swift](https://github.com/wui-js/wuijs-environment-lib/blob/main/src/wui-js/environment/ios/WUIEnvironment.swift) |
-| JS    | 0.7     | [src/wui-js/environment/web/wui-environment-0.7.js](https://github.com/wui-js/wuijs-environment-lib/blob/main/src/wui-js/environment/web/wui-environment-0.7.js) |
+| Java  | 0.8     | [src/wui-js/environment/android/WUIEnvironment.java](https://github.com/wui-js/wuijs-environment-lib/blob/main/src/wui-js/environment/android/WUIEnvironment.java) |
+| Swift | 0.8     | [src/wui-js/environment/ios/WUIEnvironment.swift](https://github.com/wui-js/wuijs-environment-lib/blob/main/src/wui-js/environment/ios/WUIEnvironment.swift) |
+| JS    | 0.8     | [src/wui-js/environment/web/wui-environment-0.8.js](https://github.com/wui-js/wuijs-environment-lib/blob/main/src/wui-js/environment/web/wui-environment-0.8.js) |
 
 <a name="quickstart"></a>
 
@@ -164,7 +164,7 @@ wuiEnvironment.saveDeepLink(getIntent());
 5. En las páginas HTML propias, incluir la clase JS e instanciarla:
 
 ```html
-<script src="libraries/wui-js/environment/web/wui-environment-0.7.js"></script>
+<script src="libraries/wui-js/environment/web/wui-environment-0.8.js"></script>
 <script>
 	const env = new WUIEnvironment();
 	env.getDeviceInfo(function(info) {
@@ -192,7 +192,7 @@ wuiEnvironment?.openUrl(url: Bundle.main.bundleURL.appendingPathComponent("asset
 5. En las páginas HTML propias, incluir la clase JS e instanciarla:
 
 ```html
-<script src="libraries/wui-js/environment/web/wui-environment-0.7.js"></script>
+<script src="libraries/wui-js/environment/web/wui-environment-0.8.js"></script>
 <script>
 	const env = new WUIEnvironment();
 	env.getDeviceInfo(function(info) {
@@ -221,7 +221,7 @@ Están pensadas como punto de partida para una nueva app híbrida: contienen só
 
 ## Librería Android
 
-Versión: `0.7`
+Versión: `0.8`
 
 La librería Java para Android utiliza como motor de renderización **WebView**.
 

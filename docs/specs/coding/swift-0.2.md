@@ -106,7 +106,7 @@ Strings are built with interpolation (`"\(name)/\(version)"`), not with `+`.
 
 ## 9. Comments
 
-- Comments follow `specs-0.1.md` §8. The label is a single line over a group of members: `// MARK: - Initialization`.
+- Comments follow `specs-0.2.md` §8. The label is a single line over a group of members: `// MARK: - Initialization`.
 - Attributes addressed to the compiler (`@objc`, `@unchecked Sendable`) are not comments and are allowed.
 - No commented-out code.
 

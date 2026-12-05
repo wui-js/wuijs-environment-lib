@@ -308,6 +308,57 @@ isSelected ? element.classList.add("selected") : element.classList.remove("selec
 
 ---
 
+## 9. Shorthand properties
+
+An object literal property whose value is a variable of the same name is written in shorthand form.
+
+```js
+// correct
+const options = { onClose };
+Date.prototype.wuiSetDefaults({ dateFormat, timeFormat, datetimeFormat: `${dateFormat} ${timeFormat}` });
+
+// incorrect
+const options = { onClose: onClose };
+Date.prototype.wuiSetDefaults({ dateFormat: dateFormat, timeFormat: timeFormat });
+```
+
+---
+
+## 10. Public and private members with the same name
+
+A private method with the same name as a public one goes immediately after it, with no other method between them. The pair
+takes the position that the structure of the class gives to the public method.
+
+```js
+// correct
+addOption(option) {
+	...
+}
+
+#addOption(option) {
+	...
+}
+
+removeOption(id) {
+	...
+}
+
+// incorrect
+#addOption(option) {
+	...
+}
+
+addOption(option) {
+	...
+}
+```
+
+The public method comes first because it is the entry point and the one that runs first; the private one is its step or its
+implementation, so the class reads from what it offers to how it does it. A private method that serves a public one under
+another name follows the order of its own role, not this rule.
+
+---
+
 ## Verification
 
 ```bash
@@ -328,6 +379,12 @@ grep -rnE "(^|[^[:alnum:]_])typeof[[:space:]]+[^([:space:]]" {scope} --include="
 
 # §8 — add()/remove() of the same class in the branches of one if/else or ternary
 find {scope} -name "*.js" | xargs awk 'FNR==1{p1=p2=p3=""} match($0,/classList\.(add|remove)\("[^"]+"\)/){s=substr($0,RSTART,RLENGTH); t=s; sub(/classList\.(add|remove)/,"",t); t="classList." (s ~ /\.add/ ? "remove" : "add") t; w=p1 "\n" p2 "\n" p3; if ((index(w,t) && w ~ /}[[:space:]]*else[[:space:]]*\{/) || (index($0,t) && $0 ~ /\?/)) print FILENAME":"FNR} {p3=p2; p2=p1; p1=$0}'
+
+# §9 — properties written as key: key
+grep -rnE "([{,][[:space:]]*|^[[:space:]]+)([A-Za-z_$][A-Za-z0-9_$]*): \2[[:space:]]*(,|}|$)" {scope} --include="*.js"
+
+# §10 — private method not immediately after the public method of the same name
+find {scope} -name "*.js" | xargs awk 'function flush(  n) {for (n in pub) if (n in prv && prv[n] != pub[n] + 1) print last":"pl[n]; delete pub; delete prv; delete pl} FNR==1{if (NR>1) flush(); last=FILENAME; i=0} match($0,/^\t(static )?#?[A-Za-z_$][A-Za-z0-9_$]*\(.*\) \{$/){s=$0; sub(/^\t(static )?/,"",s); sub(/\(.*/,"",s); i++; if (substr(s,1,1)=="#") {prv[substr(s,2)]=i; pl[substr(s,2)]=FNR} else pub[s]=i} END{flush()}'
 ```
 
 ## Manual review
@@ -339,3 +396,4 @@ find {scope} -name "*.js" | xargs awk 'FNR==1{p1=p2=p3=""} match($0,/classList\.
 - §5: declaration order inside each block.
 - §7: callbacks wrapped without need.
 - §8: conditional classes set with `if`/`else` whose `add()` and `remove()` are more than 3 lines apart, or with variable class names. An `else if` chain with more than two outcomes is not a violation.
+- §10: a private method with the same name as a public one is a step of it; one that does a different job is renamed.

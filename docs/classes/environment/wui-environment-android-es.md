@@ -6,7 +6,7 @@ Plataformas: [Android](wui-environment-android-es.md) | [iOS](wui-environment-io
 
 # WUIEnvironment (Android)
 
-Versión: `0.7`
+Versión: `0.8`
 
 La librería Java para Android utiliza como motor de renderización **WebView**.
 
@@ -108,7 +108,7 @@ Los eventos son callbacks que el lado nativo envía al JavaScript cuando una acc
 Clonar el repositorio desde la cuenta oficial de wuiproject en GitHub:
 
 ```bash
-git clone --branch v0.7.0 https://github.com/wui-js/wuijs-environment-lib.git
+git clone --branch v0.8.0 https://github.com/wui-js/wuijs-environment-lib.git
 ```
 
 > [!NOTE]
@@ -270,11 +270,11 @@ package YOUR.PACKAGE.NAME; // Update this to match your project package
 
 <a name="android-config-wui-environment-js"></a>
 
-### 7. Integración de la clase JavaScript `wui-environment-0.7.js`
+### 7. Integración de la clase JavaScript `wui-environment-0.8.js`
 
 Copiar el contenido del directorio `src/wui-js/environment/web/` al directorio `assets/` del proyecto Android. Se recomienda la siguiente estructura:
 
-- `app/src/main/assets/libraries/wui-js/environment/web/wui-environment-0.7.js`
+- `app/src/main/assets/libraries/wui-js/environment/web/wui-environment-0.8.js`
 - `app/src/main/assets/libraries/wui-js/environment/demo/index.html`
 
 Lo anterior asegura que los ejemplos de inicialización funcionen correctamente.

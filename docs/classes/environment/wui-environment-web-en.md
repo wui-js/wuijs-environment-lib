@@ -6,15 +6,15 @@ Platforms: [Android](wui-environment-android-en.md) | [iOS](wui-environment-ios-
 
 # WUIEnvironment (Web)
 
-Version: `0.7`
+Version: `0.8`
 
-The web implementation uses the JavaScript class `WUIEnvironment` as its source, which must be included in every HTML page that uses the bridge. Copy `wui-environment-0.7.js` to the project's assets folder and load it with a `<script>` tag before any bridge calls:
+The web implementation uses the JavaScript class `WUIEnvironment` as its source, which must be included in every HTML page that uses the bridge. Copy `wui-environment-0.8.js` to the project's assets folder and load it with a `<script>` tag before any bridge calls:
 
 ## Sources
 
 | Type | File |
 |:----:| ---- |
-| JS   | [src/wui-js/environment/web/wui-environment-0.7.js](https://github.com/wui-js/wuijs-environment-lib/blob/main/src/wui-js/environment/web/wui-environment-0.7.js) |
+| JS   | [src/wui-js/environment/web/wui-environment-0.8.js](https://github.com/wui-js/wuijs-environment-lib/blob/main/src/wui-js/environment/web/wui-environment-0.8.js) |
 
 <a name="web-properties"></a>
 
@@ -26,9 +26,9 @@ Public fields and getter/setter properties of the `WUIEnvironment` instance.
 | -------------------- | ---------------- | --------------------------------------------------------- | ----------- |
 | `userAgent`          | `string`         | `navigator.userAgent`                                     | (get)<br><br>Raw user agent string. Resolved at construction time. |
 | `platform`           | `string`         | `navigator.userAgentData?.platform \| navigator.platform` | (get)<br><br>Platform string from the browser or OS. Resolved at construction time. |
-| `systemName`         | `string`         | `""`                                                      | (get)<br><br>Normalized OS name derived from `platform`: `"iOS"`, `"Android"`, `"macOS"`, `"Linux"`, `"Windows Phone"`, `"Windows"`, or `""`. Resolved at construction time. |
+| `systemName`         | `string`         | `"unknown"`                                                    | (get)<br><br>Normalized OS name derived from `platform`: `"iOS"`, `"Android"`, `"macOS"`, `"Linux"`, `"Windows Phone"`, `"Windows"`, or `"unknown"`. Resolved at construction time. |
 | `environment`        | `string`         | `"web"`                                                   | (get)<br><br>Runtime environment identifier: `"local.android"` when running in an Android WebView, `"local.ios"` when running in an iOS WKWebView, or `"web"` otherwise. Resolved at construction time. |
-| `localStorage`       | `boolean`        | `true`                                                    | (get/set)<br><br>When `true`, `saveFile`, `readFile`, and `removeFile` use `window.localStorage` as fallback on web. Has no effect inside a native WebView. |
+| `localStorage`       | `boolean`        | `true`                                                    | (get/set)<br><br>When `true`, `saveFile`, `readFile`, and `removeFile` use `window.localStorage` as fallback on web. However, `removeFile` uses `window.localStorage` whenever it is available, without checking this property. Has no effect inside a native WebView. |
 | `onReady`            | `function\|null` | `null`                                                    | (get/set)<br><br>Callback fired once all pending bridge requests have resolved. Receives the total request count as argument. If assigned after all requests are already resolved, fires immediately. |
 | `onDownloadProgress` | `function\|null` | `null`                                                    | (get/set)<br><br>Callback fired about every 250 ms while a file download initiated from the WebView is in progress. Receives `{ key, loaded, total }`: bytes received and file size in bytes (`-1` if unknown). `key` is `null` for downloads initiated from the WebView. A download started with `downloadFile()` and its own `options` callbacks does not fire this property. |
 | `onDownloadFile`     | `function\|null` | `null`                                                    | (get/set)<br><br>Callback fired when a file download initiated from the WebView ends. Receives `{ key, filename, mimetype, uri, status, httpStatus }`, where `status` is `"success"`, `"failed"` or `"cancelled"`, `uri` is `null` when it is not `"success"`, and `httpStatus` is the HTTP code when the download failed because of an HTTP response (e.g. `401`), or `null`. Must be assigned before loading the first page. `key` is `null` for downloads initiated from the WebView. A download started with `downloadFile()` and its own `options` callbacks does not fire this property. |
@@ -42,7 +42,7 @@ Static members of the `WUIEnvironment` class.
 
 | Member           | Type            | Description |
 | ---------------- | --------------- | ----------- |
-| `version`        | `string`        | Library version: `"0.7"`. |
+| `version`        | `string`        | Library version: `"0.8"`. |
 | `response(args)` | `static method` | Entry point for native-to-JS communication. Called internally by the native bridge to deliver request responses and dispatch `onDownloadFile` / `onReceiveDeepLink` events. Not intended to be called from application code. |
 
 <a name="web-instance-methods"></a>
@@ -55,7 +55,7 @@ Static members of the `WUIEnvironment` class.
 | `isLocal`               | `boolean`                 | `isLocal()`<br><br>Alias for `isLocalAgent()`. Returns `true` when running inside a native WebView (`local.android` or `local.ios`). Resolved synchronously. |
 | `isLocalAgent`          | `boolean`                 | `isLocalAgent()`<br><br>Returns `true` when the detected environment is `local.android` or `local.ios` (i.e. the page is running inside a native WebView with the WUIEnvironment bridge active). Returns `false` on plain web. Resolved synchronously from the value set at construction. |
 | `isLocalHost`           | `boolean`                 | `isLocalHost()`<br><br>Returns `true` when `location.hostname` is `"localhost"` or `"127.0.0.1"`. Useful for distinguishing local development from production without relying on the native bridge. |
-| `isMobile`              | `boolean`                 | `isMobileEnvironment()`<br><br>Returns `true` when running on a mobile device (Android, iOS or Windows Phone). Returns `false` on web. Resolved synchronously at call time from the value set at construction. |
+| `isMobile`              | `boolean`                 | `isMobile()`<br><br>Returns `true` when the browser or the operating system corresponds to a mobile device (Android, iOS or Windows Phone). Resolved synchronously at call time from the value set at construction. |
 | `isTouch`               | `boolean`                 | `isTouch()`<br><br>Returns `true` when running on a device with a touch screen. Returns `false` on web. Resolved synchronously at call time from the value set at construction. |
 | `isTablet`              | `boolean`                 | `isTablet()`<br><br>Returns `true` when running on a tablet device (Android, iOS or Windows Phone). Returns `false` on web. Resolved synchronously at call time from the value set at construction. |
 | `isAppInForeground`     | `Promise<boolean>`        | `isAppInForeground([done])`<br><br>Arguments:<br>**• done:** `function` *optional*, callback.<br><br>Checks whether the application is in the foreground. Returns `null` on web. |
@@ -87,7 +87,7 @@ Static members of the `WUIEnvironment` class.
 <!DOCTYPE html>
 <html>
 <head>
-	<script src="libraries/wui-js/environment/web/wui-environment-0.7.js"></script>
+	<script src="libraries/wui-js/environment/web/wui-environment-0.8.js"></script>
 </head>
 <body>
 	<script>
@@ -101,7 +101,7 @@ Static members of the `WUIEnvironment` class.
 ```
 
 > [!NOTE]
-> The `src` path is relative to the HTML file. For Android, assets are loaded from `app/src/main/assets/`; for iOS, from the `assets/` folder added to the Xcode target. The recommended path `libraries/wui-js/environment/web/wui-environment-0.7.js` matches the structure described in the installation steps.
+> The `src` path is relative to the HTML file. For Android, assets are loaded from `app/src/main/assets/`; for iOS, from the `assets/` folder added to the Xcode target. The recommended path `libraries/wui-js/environment/web/wui-environment-0.8.js` matches the structure described in the installation steps.
 
 **Bridge behavior by platform:**
 

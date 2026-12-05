@@ -116,7 +116,9 @@ Each language spec defines only the form its label takes.
 - Each spec has its own version `X.Y`, carried in its file name.
 - A change in the meaning of a rule (a rule added, removed or changed) creates a new version: the previous file is
   archived in `legacy/wui-js/specs/` under the same category, and the new one replaces it in `src/`.
-- A change that does not alter the meaning of any rule (wording, typos, examples) keeps the version.
+- A change that does not alter the meaning of any rule (wording, typos, examples) keeps the version. A reference to
+  another spec by its versioned name is not wording: changing the version it names creates a new version of the spec
+  that holds it.
 - Every new version has an entry in the library `CHANGELOG`.
 - The library version `X.Y.Z` follows the highest spec version in `X.Y`; `Z` is the modification number.
 
@@ -153,7 +155,7 @@ find src/wui-js/specs -name "*.md" | grep -Ev "/specs-[0-9]+\.[0-9]+\.md$|/(codi
 find src/wui-js/specs -name "*.md" | sed -E 's#^src/wui-js/specs/#docs/specs/#; s#-[0-9]+\.[0-9]+\.md$#-es.md#' | while read f; do [ -f "$f" ] || echo "$f"; done
 
 # §11 — paths or repository names inside a spec
-grep -rnE "wuijs-[a-z]+(-lib)?|src/www|harness/" src/wui-js/specs | grep -v "^src/wui-js/specs/specs-0.1.md:"
+grep -rnE "wuijs-[a-z]+(-lib)?|src/www|harness/" src/wui-js/specs | grep -v "^src/wui-js/specs/specs-0.2.md:"
 ```
 
 ## Manual review

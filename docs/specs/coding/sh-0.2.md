@@ -66,7 +66,7 @@ APP_NAME=$(getConfig "appName")
 command -v jq >/dev/null 2>&1 || { ... }
 ```
 
-`# shellcheck ...` directives are syntax, not labels (`specs-0.1.md` §8).
+`# shellcheck ...` directives are syntax, not labels (`specs-0.2.md` §8).
 
 ---
 

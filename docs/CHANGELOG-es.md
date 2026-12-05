@@ -7,6 +7,17 @@
 
 # Registro de Cambios
 
+## [v0.8.0] - 2026-12-04
+
+Características:
+
+1. **Web** - Se actualizó la librería JavaScript a la versión `0.8`.
+	- Se aplicaron las propiedades abreviadas de `js-0.2` §9 (`key`, `name`, `type`, `url`, `filename`, `headers`, `color` y `darkIcons` en las peticiones y en los callbacks de descarga).
+2. **Android** - Se actualizó la librería Java a la versión `0.8`, sin cambios de código; mantiene la paridad de versión con las demás plataformas.
+3. **iOS** - Se actualizó la librería Swift a la versión `0.8`, sin cambios de código; mantiene la paridad de versión con las demás plataformas.
+4. **Plantillas** - Se actualizaron las plantillas a la versión `0.8` de la librería.
+5. Se actualizó la especificación de código JavaScript a `js-0.2`.
+
 ## [v0.7.0] - 2026-11-07
 
 Características:

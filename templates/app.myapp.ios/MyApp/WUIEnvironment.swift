@@ -1,7 +1,7 @@
 /*
  * @file WUIEnvironment.swift
  * @class WUIEnvironment
- * @version 0.7
+ * @version 0.8
  * @author Sergio E. Belmar V. (wuijs.project@gmail.com)
  * @copyright Sergio E. Belmar V. (wuijs.project@gmail.com)
  */
